@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Preahvihear", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+}
+
+:root {
+  --bg-page: #11071f;
+  --bg-header: rgba(26, 11, 46, 0.85);
+  --bg-dialog: #1a0b2e;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.84);
+  --text-muted: #ccd6f6;
+  --text-subtle: rgba(255, 255, 255, 0.65);
+  --accent-primary: #a362ff;
+  --accent-soft: #9857d3;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --card-bg: linear-gradient(110.49deg, #130428 19.95%, #251043 67.64%, #38126d 107.08%, #261045 156.61%, #190634 183.21%);
+  --card-border-top: #4f228d;
+  --card-shadow: 4px 7px 26px rgba(0, 0, 0, 0.18);
+  --glass-bg: radial-gradient(90.16% 143.01% at 15.32% 21.04%, rgba(105, 59, 147, 0.32) 0%, rgba(110, 191, 244, 0.07) 77.08%, rgba(70, 144, 213, 0.02) 100%);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --mockup-frame: rgba(43, 11, 58, 0.9);
+  --pill-bg: #2c1250;
+  --pill-border: #693b93;
+  --pill-hover: #4f228d;
+  --glow-color: rgba(163, 98, 255, 0.36);
+  --glow-mid: rgba(113, 39, 186, 0.16);
+}
+
+html.light {
+  --bg-page: #f7f4fc;
+  --bg-header: rgba(255, 255, 255, 0.85);
+  --bg-dialog: #ffffff;
+  --text-primary: #1a0b2e;
+  --text-secondary: #32214a;
+  --text-muted: #2d1b4e;
+  --text-subtle: #5c4a78;
+  --accent-primary: #7127ba;
+  --accent-soft: #7e3af2;
+  --border-subtle: rgba(113, 39, 186, 0.14);
+  --card-bg: linear-gradient(115deg, #ffffff 0%, #f4edff 65%, #ebe0ff 100%);
+  --card-border-top: #9857d3;
+  --card-shadow: 0 12px 32px rgba(113, 39, 186, 0.09);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(243, 236, 255, 0.78) 100%);
+  --glass-border: rgba(113, 39, 186, 0.18);
+  --mockup-frame: #ede5fb;
+  --pill-bg: #f1e8ff;
+  --pill-border: #9857d3;
+  --pill-hover: #e1d0ff;
+  --glow-color: rgba(152, 87, 211, 0.22);
+  --glow-mid: rgba(163, 98, 255, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(163, 98, 255, 0.32);
+  }
+}
+
+.purple-glow-strong {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    var(--glow-color) 0%,
+    var(--glow-mid) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.experience-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--accent-primary);
+  box-shadow: 0 14px 36px rgba(113, 39, 186, 0.22);
+}
+
+.glass-project-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  background-color: var(--text-primary);
+  margin-left: 2px;
+  vertical-align: -0.08em;
+  animation: blink-cursor 1s infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float-slow,
+  .typing-cursor {
+    animation: none;
+  }
+}

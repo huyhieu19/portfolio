@@ -1,0 +1,91 @@
+---
+import { portfolioData } from '../data/portfolio';
+
+const { skills } = portfolioData;
+---
+
+<section class="relative mx-auto max-w-5xl px-6 py-16 sm:py-24 text-center">
+  <div class="reveal mx-auto max-w-2xl">
+    <h2 class="text-xl sm:text-2xl leading-relaxed">
+      <span class="i18n-text" data-en={skills.headlinePrefix.en} data-vi={skills.headlinePrefix.vi}>
+        {skills.headlinePrefix.en}
+      </span>{' '}
+      <span class="i18n-text" style="color: var(--accent-primary);" data-en={skills.headlineHighlight.en} data-vi={skills.headlineHighlight.vi}>
+        {skills.headlineHighlight.en}
+      </span>{' '}
+      <span class="i18n-text" data-en={skills.headlineSuffix.en} data-vi={skills.headlineSuffix.vi}>
+        {skills.headlineSuffix.en}
+      </span>
+    </h2>
+    <p
+      class="i18n-text mt-1 text-sm sm:text-base"
+      style="color: var(--text-subtle);"
+      data-en={skills.subtitle.en}
+      data-vi={skills.subtitle.vi}
+    >
+      {skills.subtitle.en}
+    </p>
+  </div>
+
+  <!-- Backend Tech Stack Orbit Diagram -->
+  <div class="reveal relative mt-12 flex flex-col items-center">
+    <div class="purple-glow-strong pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"></div>
+
+    <!-- Tech Stack Pills -->
+    <div class="relative z-10 flex max-w-2xl flex-wrap items-center justify-center gap-3">
+      {skills.items.map((tech) => (
+        <div
+          class="group flex items-center gap-2 rounded-xl border px-4 py-2.5 font-sans text-xs font-semibold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] sm:text-sm"
+          style="border-color: var(--border-subtle); background-color: var(--pill-bg); color: var(--text-primary);"
+        >
+          <span
+            class="h-2.5 w-2.5 rounded-full transition-transform group-hover:scale-125"
+            style={`background-color: ${tech.color};`}
+          ></span>
+          <span>{tech.name}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- SVG Connector Lines + Glowing J Core Orbit -->
+    <div class="relative z-10 mt-2 w-full max-w-2xl">
+      <svg
+        viewBox="0 0 600 220"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-full h-auto"
+      >
+        <defs>
+          <linearGradient id="orbit-line" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.1" />
+          </linearGradient>
+          <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#a362ff" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#a362ff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Curved connector lines from tech pills to center -->
+        <path d="M100 0 C140 70, 250 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+        <path d="M180 0 C205 65, 265 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+        <path d="M260 0 C270 60, 285 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+        <path d="M340 0 C330 60, 315 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+        <path d="M420 0 C395 65, 335 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+        <path d="M500 0 C460 70, 350 85, 300 130" stroke="url(#orbit-line)" stroke-width="1.2" />
+
+        <!-- Elliptical orbital rings -->
+        <ellipse cx="300" cy="148" rx="250" ry="54" stroke="var(--accent-primary)" stroke-opacity="0.22" stroke-width="1" />
+        <ellipse cx="300" cy="148" rx="190" ry="40" stroke="var(--accent-primary)" stroke-opacity="0.32" stroke-width="1" />
+        <ellipse cx="300" cy="148" rx="130" ry="26" stroke="var(--accent-primary)" stroke-opacity="0.4" stroke-width="1" />
+
+        <!-- Center glowing J badge -->
+        <circle cx="300" cy="136" r="56" fill="url(#core-glow)" />
+        <circle cx="300" cy="136" r="34" fill="#2c1250" stroke="#a362ff" stroke-width="1.5" />
+        <path d="M293 122H309" stroke="white" stroke-width="3" stroke-linecap="round" />
+        <path d="M303 122V141C303 145.5 299.5 149 295 149C292.2 149 289.8 147.6 288.5 145.5" stroke="white" stroke-width="3" stroke-linecap="round" />
+        <circle cx="303" cy="130" r="2" fill="#a362ff" />
+      </svg>
+    </div>
+  </div>
+</section>

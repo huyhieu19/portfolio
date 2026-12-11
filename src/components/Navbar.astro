@@ -1,0 +1,198 @@
+---
+import { portfolioData } from '../data/portfolio';
+---
+
+<header
+  class="sticky top-0 z-50 w-full backdrop-blur-md border-b transition-colors duration-300"
+  style="background-color: var(--bg-header); border-color: var(--border-subtle);"
+>
+  <div class="mx-auto flex h-20 max-w-5xl items-center justify-between px-6">
+    <!-- Artistic J Monogram Logo -->
+    <a href="#home" class="group flex items-center gap-2.5 focus:outline-none" aria-label="John Portfolio Home">
+      <svg
+        width="34"
+        height="40"
+        viewBox="0 0 36 42"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="transition-transform duration-300 group-hover:scale-105"
+      >
+        <path
+          d="M12 5H29"
+          stroke="currentColor"
+          stroke-width="3.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M22.5 5V26.5C22.5 32.0228 18.0228 36.5 12.5 36.5C9.1 36.5 6.1 34.8 4.5 32"
+          stroke="currentColor"
+          stroke-width="3.2"
+          stroke-linecap="round"
+        />
+        <circle cx="22.5" cy="14.5" r="2.4" fill="var(--accent-primary)" />
+      </svg>
+    </a>
+
+    <!-- Desktop Nav + Controls -->
+    <div class="flex items-center gap-4 sm:gap-8">
+      <nav class="hidden sm:flex items-center gap-10 font-sans text-base font-semibold tracking-wide">
+        {portfolioData.navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-en={link.label.en}
+            data-vi={link.label.vi}
+            class="i18n-text transition-colors duration-200 hover:text-[var(--accent-primary)]"
+            style="color: var(--text-primary);"
+          >
+            {link.label.en}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Language Toggle (ENG / VI) -->
+      <button
+        id="lang-toggle-btn"
+        type="button"
+        class="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 font-sans text-xs font-bold tracking-wider transition-colors cursor-pointer hover:border-[var(--accent-primary)]"
+        style="border-color: var(--border-subtle); background-color: var(--pill-bg); color: var(--text-primary);"
+        aria-label="Toggle language ENG or VI"
+      >
+        <span id="lang-label-en" class="text-[var(--accent-primary)]">ENG</span>
+        <span class="opacity-40">/</span>
+        <span id="lang-label-vi" class="opacity-60">VI</span>
+      </button>
+
+      <!-- Theme Toggle (Dark / Light) -->
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer hover:border-[var(--accent-primary)]"
+        style="border-color: var(--border-subtle); background-color: var(--pill-bg); color: var(--text-primary);"
+        aria-label="Toggle dark or light theme"
+      >
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="icon-moon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="sm:hidden inline-flex items-center justify-center rounded-lg p-2 opacity-80 hover:opacity-100"
+        style="color: var(--text-primary);"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <nav
+    id="mobile-menu"
+    class="hidden sm:hidden border-t px-6 py-4 font-sans text-base font-semibold"
+    style="border-color: var(--border-subtle); background-color: var(--bg-dialog);"
+  >
+    <div class="flex flex-col gap-3">
+      {portfolioData.navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-en={link.label.en}
+          data-vi={link.label.vi}
+          class="i18n-text mobile-nav-link py-1.5 transition-colors hover:text-[var(--accent-primary)]"
+          style="color: var(--text-primary);"
+        >
+          {link.label.en}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  const iconSun = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+
+  function applyTheme(theme: string) {
+    document.documentElement.classList.remove('dark', 'light');
+    document.documentElement.classList.add(theme);
+    localStorage.setItem('portfolio-theme', theme);
+    if (theme === 'light') {
+      iconSun?.classList.add('hidden');
+      iconMoon?.classList.remove('hidden');
+    } else {
+      iconSun?.classList.remove('hidden');
+      iconMoon?.classList.add('hidden');
+    }
+  }
+
+  applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
+
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  // Language toggle (ENG / VI)
+  const langBtn = document.getElementById('lang-toggle-btn');
+  const labelEn = document.getElementById('lang-label-en');
+  const labelVi = document.getElementById('lang-label-vi');
+
+  function applyLang(lang: 'en' | 'vi') {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    localStorage.setItem('portfolio-lang', lang);
+
+    if (lang === 'vi') {
+      labelEn?.classList.remove('text-[var(--accent-primary)]');
+      labelEn?.classList.add('opacity-60');
+      labelVi?.classList.add('text-[var(--accent-primary)]');
+      labelVi?.classList.remove('opacity-60');
+    } else {
+      labelVi?.classList.remove('text-[var(--accent-primary)]');
+      labelVi?.classList.add('opacity-60');
+      labelEn?.classList.add('text-[var(--accent-primary)]');
+      labelEn?.classList.remove('opacity-60');
+    }
+
+    document.querySelectorAll('.i18n-text').forEach((el) => {
+      const val = el.getAttribute(`data-${lang}`);
+      if (val !== null) el.textContent = val;
+    });
+
+    window.dispatchEvent(new CustomEvent('portfolio:langchange', { detail: { lang } }));
+  }
+
+  const initialLang = (localStorage.getItem('portfolio-lang') === 'vi' ? 'vi' : 'en') as 'en' | 'vi';
+  applyLang(initialLang);
+
+  langBtn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-lang') === 'vi' ? 'vi' : 'en';
+    applyLang(current === 'en' ? 'vi' : 'en');
+  });
+</script>
