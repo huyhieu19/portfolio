@@ -2,7 +2,7 @@
 import { portfolioData } from '../data/portfolio';
 ---
 
-<section id="lab" class="relative mx-auto max-w-5xl px-6 py-16 sm:py-24">
+<section id="lab" class="relative overflow-x-clip mx-auto max-w-5xl px-6 py-16 sm:py-24">
   <div class="space-y-24 sm:space-y-32">
     {portfolioData.projects.map((project, idx) => {
       const isReversed = idx % 2 === 1;

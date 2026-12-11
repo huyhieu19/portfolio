@@ -5,7 +5,7 @@ const { hero, about } = portfolioData;
 const years = getExperienceYears();
 ---
 
-<section id="home" class="relative mx-auto max-w-5xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
+<section id="home" class="relative overflow-x-clip mx-auto max-w-5xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
   <!-- Hero Top: Avatar + Quote -->
   <div class="relative flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-12">
     <!-- Avatar with radial purple glow -->
@@ -61,7 +61,7 @@ const years = getExperienceYears();
       >
         {hero.eyebrow.en}
       </p>
-      <h1 class="text-4xl leading-[1.2] tracking-tight sm:text-5xl">
+      <h1 class="text-3xl leading-[1.2] tracking-tight sm:text-5xl">
         <span class="i18n-text" data-en={hero.headlineBefore.en} data-vi={hero.headlineBefore.vi}>{hero.headlineBefore.en}</span>
         <br />
         <span class="i18n-text" data-en={hero.headlineAfter.en} data-vi={hero.headlineAfter.vi}>{hero.headlineAfter.en}</span>{' '}

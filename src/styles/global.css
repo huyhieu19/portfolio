@@ -57,6 +57,7 @@ html.light {
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
     background-color: var(--bg-page);
     color: var(--text-primary);
     font-family: var(--font-display);
