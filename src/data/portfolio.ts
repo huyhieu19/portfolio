@@ -46,7 +46,7 @@ export const portfolioData = {
       en: 'Because reliable architecture powers every great experience.',
       vi: 'Bởi kiến trúc vững chắc là nền tảng của mọi trải nghiệm tốt.',
     },
-    avatar: '/assets/avatar.png',
+    avatar: 'assets/avatar.png',
   },
   about: {
     typingRoles: {
@@ -174,7 +174,7 @@ export const portfolioData = {
         vi: 'Hệ thống quản lý bán hàng POS & tồn kho toàn diện xây dựng bằng C# .NET Clean Architecture, FluentValidation, Domain Events, PostgreSQL và React. Hỗ trợ quản lý SKU/mã vạch, theo dõi lô & hạn sử dụng, lịch sử giá và kiểm soát tồn kho thời gian thực.',
       },
       techStack: ['C#', '.NET', 'PostgreSQL', 'React', 'TypeScript'],
-      image: '/assets/mstore-preview.svg',
+      image: 'assets/mstore-preview.svg',
       liveUrl: 'https://github.com/huyhieu19',
       githubUrl: 'https://github.com/huyhieu19',
     },
@@ -187,7 +187,7 @@ export const portfolioData = {
         vi: 'Nền tảng phần mềm quản lý giáo dục quy mô doanh nghiệp phát triển tại AvePoint cho Đại học Quốc gia Singapore (l3ap.nus.edu.sg). Đảm nhiệm các quy trình học thuật quy mô lớn, phân quyền đa tầng và dịch vụ back-end có độ sẵn sàng cao.',
       },
       techStack: ['C#', '.NET', 'PostgreSQL', 'REST API', 'JavaScript'],
-      image: '/assets/nus-l3ap-preview.svg',
+      image: 'assets/nus-l3ap-preview.svg',
       liveUrl: 'https://l3ap.nus.edu.sg/',
       githubUrl: 'https://www.avepoint.com/',
     },
@@ -203,7 +203,7 @@ export const portfolioData = {
         vi: 'Hệ thống quản lý thiết bị và tự động hóa toàn diện cho Nông nghiệp thông minh (dễ dàng mở rộng sang Smart Home). Kết hợp Back-end C# .NET xử lý MQTT & Job tự động hóa, Mobile App điều khiển từ xa và phần cứng IoT tùy biến.',
       },
       techStack: ['C# .NET', 'MQTT', 'SQL Server', 'Mobile App', 'IoT'],
-      image: '/assets/agri-iot-preview.svg',
+      image: 'assets/agri-iot-preview.svg',
       liveUrl: 'https://github.com/huyhieu19/AgriculturalManagement',
       githubUrl: 'https://github.com/huyhieu19/AgriculturalManagement',
       extraLinks: [
