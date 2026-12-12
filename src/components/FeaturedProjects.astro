@@ -52,6 +52,39 @@ import { portfolioData } from '../data/portfolio';
                 {project.description.en}
               </p>
 
+              {project.architecture && (
+                <div
+                  class="mt-4 rounded-lg border px-3 py-2 font-mono text-[11px] leading-relaxed"
+                  style="border-color: var(--border-subtle); background-color: rgba(17, 7, 31, 0.35); color: var(--accent-soft);"
+                >
+                  <span class="font-semibold" style="color: var(--text-primary);">Flow: </span>
+                  <span
+                    class="i18n-text"
+                    data-en={project.architecture.en}
+                    data-vi={project.architecture.vi}
+                  >
+                    {project.architecture.en}
+                  </span>
+                </div>
+              )}
+
+              {project.highlights && (
+                <ul class="mt-4 space-y-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">
+                  {project.highlights.en.map((item, hIdx) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--accent-primary);"></span>
+                      <span
+                        class="i18n-text"
+                        data-en={item}
+                        data-vi={project.highlights!.vi[hIdx]}
+                      >
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <!-- Tech stack chips -->
               <div class="mt-4 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
@@ -74,8 +107,8 @@ import { portfolioData } from '../data/portfolio';
                 project.extraLinks.map((ext) => (
                   <a
                     href={ext.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    target={ext.url.startsWith('http') ? '_blank' : undefined}
+                    rel={ext.url.startsWith('http') ? 'noreferrer' : undefined}
                     class="i18n-text inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-sans text-xs font-semibold transition-colors hover:border-[var(--accent-primary)]"
                     style="border-color: var(--pill-border); background-color: var(--pill-bg); color: var(--text-primary);"
                     data-en={ext.label.en}

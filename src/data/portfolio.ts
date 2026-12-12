@@ -19,6 +19,8 @@ export interface ProjectItem {
   badge: Record<Lang, string>;
   title: Record<Lang, string>;
   description: Record<Lang, string>;
+  architecture?: Record<Lang, string>;
+  highlights?: Record<Lang, string[]>;
   techStack: string[];
   image: string;
   liveUrl: string;
@@ -163,6 +165,36 @@ export const portfolioData = {
       { name: 'Redis', color: '#DC382D' },
       { name: 'Git', color: '#F05032' },
     ],
+    capabilitiesTitle: {
+      en: 'Architecture & Engineering Focus',
+      vi: 'Kiến trúc & Trọng tâm kỹ thuật',
+    },
+    capabilities: [
+      {
+        title: { en: 'Distributed Systems & Messaging', vi: 'Hệ thống phân tán & Messaging' },
+        items: 'Event-Driven • Outbox Pattern • Idempotency • Retry/DLQ • RabbitMQ / MQTT',
+      },
+      {
+        title: { en: 'Database & Performance', vi: 'Cơ sở dữ liệu & Hiệu năng' },
+        items: 'PostgreSQL Tuning • Execution Plans • Indexing • Caching Strategies • Transactions',
+      },
+      {
+        title: { en: 'Cloud, CI/CD & Containers', vi: 'Cloud, CI/CD & Container' },
+        items: 'Docker • Nginx • GitHub Actions • Cloud-ready SaaS Deployment',
+      },
+      {
+        title: { en: 'Observability & Reliability', vi: 'Giám sát & Độ tin cậy' },
+        items: 'Structured Logging • Health Checks • OpenTelemetry • Resilience Patterns',
+      },
+      {
+        title: { en: 'Testing & Quality', vi: 'Kiểm thử & Chất lượng code' },
+        items: 'Clean Architecture • FluentValidation • Unit & Integration Testing',
+      },
+      {
+        title: { en: 'Auth & Security', vi: 'Xác thực & Bảo mật' },
+        items: 'RBAC • OAuth 2.0 / OIDC • JWT • OWASP Best Practices',
+      },
+    ],
   },
   projects: [
     {
@@ -170,13 +202,39 @@ export const portfolioData = {
       badge: { en: 'Featured Project', vi: 'Dự án nổi bật' },
       title: { en: 'MStore — Retail & POS System', vi: 'MStore — Hệ thống Bán hàng & Kho' },
       description: {
-        en: 'A full-stack retail & POS inventory management platform built with C# .NET Clean Architecture, FluentValidation, Domain Events, PostgreSQL, and React. Supports SKU/barcode generation, batch & expiry tracking, pricing history, and real-time stock control.',
+        en: 'Full-stack retail & POS inventory management platform built with C# .NET Clean Architecture, FluentValidation, Domain Events, PostgreSQL, and React. Supports SKU/barcode generation, batch & expiry tracking, pricing history, and real-time stock control.',
         vi: 'Hệ thống quản lý bán hàng POS & tồn kho toàn diện xây dựng bằng C# .NET Clean Architecture, FluentValidation, Domain Events, PostgreSQL và React. Hỗ trợ quản lý SKU/mã vạch, theo dõi lô & hạn sử dụng, lịch sử giá và kiểm soát tồn kho thời gian thực.',
+      },
+      architecture: {
+        en: 'React/TS SPA → .NET Clean Architecture API → Domain Events & Validators → PostgreSQL',
+        vi: 'React/TS SPA → .NET Clean Architecture API → Domain Events & Validators → PostgreSQL',
+      },
+      highlights: {
+        en: [
+          'Separated Domain, Application, Infrastructure, and API layers to keep business rules testable and decoupled.',
+          'Used Domain Events + transactional updates to keep inventory stock, batch expiry, and price history consistent.',
+          'Added FluentValidation pipelines for deterministic input checking and clean API error responses.',
+        ],
+        vi: [
+          'Tách bạch 4 tầng Domain, Application, Infrastructure, API giúp logic nghiệp vụ độc lập và dễ kiểm thử.',
+          'Áp dụng Domain Events kết hợp transaction để đảm bảo đồng bộ tồn kho, lô/hạn dùng và lịch sử giá.',
+          'Chuẩn hóa kiểm tra dữ liệu đầu vào bằng FluentValidation và phản hồi lỗi API nhất quán.',
+        ],
       },
       techStack: ['C#', '.NET', 'PostgreSQL', 'React', 'TypeScript'],
       image: 'assets/mstore-preview.svg',
       liveUrl: 'https://github.com/huyhieu19',
       githubUrl: 'https://github.com/huyhieu19',
+      extraLinks: [
+        {
+          label: { en: 'GitHub Profile', vi: 'GitHub Profile' },
+          url: 'https://github.com/huyhieu19',
+        },
+        {
+          label: { en: 'Architecture Notes (Private Repo)', vi: 'Dự án cá nhân (Private)' },
+          url: '#lab',
+        },
+      ],
     },
     {
       id: 'nus-l3ap',
@@ -186,10 +244,36 @@ export const portfolioData = {
         en: 'Enterprise educational software management platform developed at AvePoint for the National University of Singapore (l3ap.nus.edu.sg). Powers scalable academic workflows, role-based access, and high-availability backend services.',
         vi: 'Nền tảng phần mềm quản lý giáo dục quy mô doanh nghiệp phát triển tại AvePoint cho Đại học Quốc gia Singapore (l3ap.nus.edu.sg). Đảm nhiệm các quy trình học thuật quy mô lớn, phân quyền đa tầng và dịch vụ back-end có độ sẵn sàng cao.',
       },
+      architecture: {
+        en: 'Web Client → .NET REST Services & RBAC → Redis Cache / PostgreSQL',
+        vi: 'Web Client → .NET REST Services & RBAC → Redis Cache / PostgreSQL',
+      },
+      highlights: {
+        en: [
+          'Designed and maintained core academic workflow APIs and strict multi-role access control (RBAC).',
+          'Optimized PostgreSQL queries and transactional paths for high-volume institutional operations.',
+          'Focused on backward-compatible API contracts and reliable SaaS production maintenance.',
+        ],
+        vi: [
+          'Phát triển và duy trì các API quy trình học vụ cốt lõi cùng cơ chế phân quyền đa tầng (RBAC).',
+          'Tối ưu truy vấn PostgreSQL và luồng giao dịch phục vụ vận hành giáo dục quy mô lớn.',
+          'Đảm bảo tương thích ngược cho API và độ ổn định khi vận hành trên môi trường SaaS doanh nghiệp.',
+        ],
+      },
       techStack: ['C#', '.NET', 'PostgreSQL', 'REST API', 'JavaScript'],
       image: 'assets/nus-l3ap-preview.svg',
       liveUrl: 'https://l3ap.nus.edu.sg/',
       githubUrl: 'https://www.avepoint.com/',
+      extraLinks: [
+        {
+          label: { en: 'Live Portal', vi: 'Cổng thông tin' },
+          url: 'https://l3ap.nus.edu.sg/',
+        },
+        {
+          label: { en: 'AvePoint', vi: 'AvePoint' },
+          url: 'https://www.avepoint.com/',
+        },
+      ],
     },
     {
       id: 'agri-iot',
@@ -201,6 +285,22 @@ export const portfolioData = {
       description: {
         en: 'End-to-end device management and automation platform for Smart Agriculture (extensible to Smart Home). Combines a C# .NET backend with MQTT messaging and background job scheduling, a cross-platform mobile app, and custom IoT hardware nodes.',
         vi: 'Hệ thống quản lý thiết bị và tự động hóa toàn diện cho Nông nghiệp thông minh (dễ dàng mở rộng sang Smart Home). Kết hợp Back-end C# .NET xử lý MQTT & Job tự động hóa, Mobile App điều khiển từ xa và phần cứng IoT tùy biến.',
+      },
+      architecture: {
+        en: 'IoT Nodes ↔ MQTT Broker ↔ .NET API & Scheduler ↔ SQL Server ↔ Mobile App',
+        vi: 'IoT Nodes ↔ MQTT Broker ↔ .NET API & Scheduler ↔ SQL Server ↔ Mobile App',
+      },
+      highlights: {
+        en: [
+          'Decoupled device telemetry and command execution using MQTT pub/sub messaging.',
+          'Implemented background job scheduling for automated irrigation and threshold-based alerts.',
+          'Split backend, mobile app, and firmware into dedicated repositories with clear protocol contracts.',
+        ],
+        vi: [
+          'Tách rời luồng dữ liệu cảm biến và lệnh điều khiển bằng cơ chế pub/sub qua MQTT.',
+          'Xây dựng job lập lịch chạy nền cho tự động hóa tưới tiêu và cảnh báo theo ngưỡng.',
+          'Phân tách rõ 3 repo (Backend, Mobile App, IoT Firmware) với giao thức giao tiếp thống nhất.',
+        ],
       },
       techStack: ['C# .NET', 'MQTT', 'SQL Server', 'Mobile App', 'IoT'],
       image: 'assets/agri-iot-preview.svg',

@@ -150,5 +150,36 @@ const { skills } = portfolioData;
         <circle cx="303" cy="130" r="2" fill="#a362ff" />
       </svg>
     </div>
+
+    <!-- Engineering Focus Areas Grid -->
+    <div class="relative z-10 mt-10 w-full max-w-4xl text-left">
+      <h3
+        class="i18n-text font-poppins text-center text-sm font-semibold uppercase tracking-wider"
+        style="color: var(--accent-soft);"
+        data-en={skills.capabilitiesTitle.en}
+        data-vi={skills.capabilitiesTitle.vi}
+      >
+        {skills.capabilitiesTitle.en}
+      </h3>
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.capabilities.map((cap) => (
+          <div
+            class="glass-card rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+          >
+            <h4
+              class="i18n-text font-poppins text-sm font-semibold"
+              style="color: var(--text-primary);"
+              data-en={cap.title.en}
+              data-vi={cap.title.vi}
+            >
+              {cap.title.en}
+            </h4>
+            <p class="mt-1.5 font-sans text-xs leading-relaxed" style="color: var(--text-subtle);">
+              {cap.items}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
