@@ -52,39 +52,6 @@ import { portfolioData } from '../data/portfolio';
                 {project.description.en}
               </p>
 
-              {project.architecture && (
-                <div
-                  class="mt-4 rounded-lg border px-3 py-2 font-mono text-[11px] leading-relaxed"
-                  style="border-color: var(--border-subtle); background-color: rgba(17, 7, 31, 0.35); color: var(--accent-soft);"
-                >
-                  <span class="font-semibold" style="color: var(--text-primary);">Flow: </span>
-                  <span
-                    class="i18n-text"
-                    data-en={project.architecture.en}
-                    data-vi={project.architecture.vi}
-                  >
-                    {project.architecture.en}
-                  </span>
-                </div>
-              )}
-
-              {project.highlights && (
-                <ul class="mt-4 space-y-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">
-                  {project.highlights.en.map((item, hIdx) => (
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--accent-primary);"></span>
-                      <span
-                        class="i18n-text"
-                        data-en={item}
-                        data-vi={project.highlights!.vi[hIdx]}
-                      >
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
               <!-- Tech stack chips -->
               <div class="mt-4 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
@@ -97,6 +64,46 @@ import { portfolioData } from '../data/portfolio';
                 ))}
               </div>
             </div>
+
+            {project.architecture && (
+              <p
+                class={`mt-3 font-mono text-[11px] leading-relaxed ${
+                  isReversed ? 'md:text-right' : 'text-left'
+                }`}
+                style="color: var(--accent-soft);"
+              >
+                <span class="font-semibold" style="color: var(--text-subtle);">Flow: </span>
+                <span
+                  class="i18n-text"
+                  data-en={project.architecture.en}
+                  data-vi={project.architecture.vi}
+                >
+                  {project.architecture.en}
+                </span>
+              </p>
+            )}
+
+            {project.highlights && (
+              <ul
+                class={`mt-2.5 space-y-1 text-xs leading-relaxed ${
+                  isReversed ? 'md:text-right' : 'text-left'
+                }`}
+                style="color: var(--text-subtle);"
+              >
+                {project.highlights.en.map((item, hIdx) => (
+                  <li class={`flex items-start gap-2 ${isReversed ? 'md:flex-row-reverse' : ''}`}>
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--accent-primary);"></span>
+                    <span
+                      class="i18n-text"
+                      data-en={item}
+                      data-vi={project.highlights!.vi[hIdx]}
+                    >
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div
               class={`mt-5 flex flex-wrap items-center gap-3 ${

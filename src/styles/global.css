@@ -20,8 +20,8 @@
   --card-bg: linear-gradient(110.49deg, #130428 19.95%, #251043 67.64%, #38126d 107.08%, #261045 156.61%, #190634 183.21%);
   --card-border-top: #4f228d;
   --card-shadow: 4px 7px 26px rgba(0, 0, 0, 0.18);
-  --glass-bg: radial-gradient(90.16% 143.01% at 15.32% 21.04%, rgba(105, 59, 147, 0.32) 0%, rgba(110, 191, 244, 0.07) 77.08%, rgba(70, 144, 213, 0.02) 100%);
-  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-bg: linear-gradient(135deg, rgba(105, 59, 147, 0.34) 0%, rgba(28, 13, 52, 0.56) 100%);
+  --glass-border: rgba(255, 255, 255, 0.14);
   --mockup-frame: rgba(43, 11, 58, 0.9);
   --pill-bg: #2c1250;
   --pill-border: #693b93;
@@ -44,8 +44,8 @@ html.light {
   --card-bg: linear-gradient(115deg, #ffffff 0%, #f4edff 65%, #ebe0ff 100%);
   --card-border-top: #9857d3;
   --card-shadow: 0 12px 32px rgba(113, 39, 186, 0.09);
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(243, 236, 255, 0.78) 100%);
-  --glass-border: rgba(113, 39, 186, 0.18);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(243, 236, 255, 0.62) 100%);
+  --glass-border: rgba(113, 39, 186, 0.2);
   --mockup-frame: #ede5fb;
   --pill-bg: #f1e8ff;
   --pill-border: #9857d3;
@@ -107,10 +107,10 @@ html.light {
 
 .glass-project-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
 }
 
 @keyframes blink-cursor {
