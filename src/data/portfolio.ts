@@ -223,12 +223,12 @@ export const portfolioData = {
       },
       techStack: ['C#', '.NET', 'PostgreSQL', 'React', 'TypeScript'],
       image: 'assets/mstore-preview.svg',
-      liveUrl: 'https://huyhieu19.github.io/MStore/',
+      liveUrl: 'https://huyhieu19.github.io/mstore-landing/',
       githubUrl: 'https://github.com/huyhieu19',
       extraLinks: [
         {
           label: { en: 'Product Landing Page', vi: 'Trang giới thiệu MStore' },
-          url: 'https://huyhieu19.github.io/MStore/',
+          url: 'https://huyhieu19.github.io/mstore-landing/',
         },
         {
           label: { en: 'GitHub Profile', vi: 'GitHub Profile' },
